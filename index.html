@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Barber Teles 02 — cortes, barba e cuidados masculinos em São Bernardo do Campo. Confira serviços, preços e avaliações.">
+  <title>Barber Teles 02 | Barbearia</title>
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --panel: #171717;
+      --panel-2: #202020;
+      --text: #f5f5f5;
+      --muted: #b7b7b7;
+      --gold: #d6ad62;
+      --gold-light: #f1d49b;
+      --line: rgba(255,255,255,.11);
+      --green: #20c66b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(12,12,12,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .04em; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid var(--gold); color: var(--gold); border-radius: 12px;
+      font-size: 20px; font-weight: 900;
+    }
+    .brand small { display: block; color: var(--gold); font-size: 10px; letter-spacing: .22em; }
+    nav { display: flex; align-items: center; gap: 26px; color: #ddd; font-size: 14px; }
+    nav a:hover { color: var(--gold-light); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 19px; border-radius: 999px; font-weight: 800; font-size: 14px;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-gold { background: var(--gold); color: #17120a; }
+    .button-outline { border: 1px solid rgba(214,173,98,.65); color: var(--gold-light); }
+    .hero {
+      min-height: 590px; display: grid; align-items: center; position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 80% 35%, rgba(214,173,98,.17), transparent 35%),
+        linear-gradient(115deg, #090909 0%, #151515 58%, #242019 100%);
+    }
+    .hero::after {
+      content: "BT"; position: absolute; right: 7%; top: 50%; transform: translateY(-50%);
+      font-size: clamp(180px, 34vw, 430px); line-height: 1; font-weight: 1000;
+      color: rgba(255,255,255,.025); letter-spacing: -.12em; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 650px; padding: 90px 0; }
+    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 900; letter-spacing: .24em; text-transform: uppercase; }
+    h1 { margin: 18px 0; font-size: clamp(42px, 7vw, 76px); line-height: 1.02; letter-spacing: -.055em; }
+    h1 span { color: var(--gold); }
+    .hero p { max-width: 520px; color: #c8c8c8; font-size: 18px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .quick-info { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 42px; color: #d2d2d2; font-size: 13px; }
+    .quick-info strong { color: white; display: block; font-size: 18px; }
+    section { padding: 86px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .section-head h2 { margin: 8px 0 10px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .services { background: #111; }
+    .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .price-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 19px 21px; background: var(--panel); border: 1px solid var(--line); border-radius: 13px;
+    }
+    .price-item span { color: #eee; font-weight: 650; }
+    .price-item strong { color: var(--gold-light); white-space: nowrap; font-size: 14px; }
+    .note { color: #999; font-size: 12px; margin-top: 17px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .review {
+      padding: 25px; border-radius: 16px; background: var(--panel);
+      border: 1px solid var(--line); display: flex; flex-direction: column; min-height: 220px;
+    }
+    .stars { color: #f3bd45; letter-spacing: 3px; font-size: 19px; }
+    .review blockquote { margin: 15px 0 22px; color: #ddd; flex: 1; }
+    .review strong { font-size: 14px; }
+    .review small { color: #999; }
+    .rating-line { display: flex; align-items: center; gap: 13px; margin-bottom: 24px; }
+    .rating-number { font-size: 38px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .rating-line small { color: var(--muted); }
+    .contact { background: linear-gradient(135deg, #1b1915, #101010 65%); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch; }
+    .contact-card { padding: 30px; border: 1px solid var(--line); background: rgba(255,255,255,.035); border-radius: 18px; }
+    .contact-card h3 { margin: 0 0 20px; font-size: 23px; }
+    .contact-row { display: flex; gap: 14px; margin: 18px 0; color: #ddd; }
+    .contact-icon { color: var(--gold); font-size: 20px; width: 26px; }
+    .contact-row small { display: block; color: #999; }
+    .contact-cta { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .contact-cta h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.1; margin: 10px 0; }
+    .contact-cta p { color: var(--muted); max-width: 440px; margin-bottom: 24px; }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: #888; font-size: 12px; text-align: center; }
+    .whatsapp-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 20;
+      width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--green); color: white; box-shadow: 0 8px 28px rgba(0,0,0,.45);
+      font-size: 28px; font-weight: 900;
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 30px, 560px); }
+      .nav { min-height: 68px; }
+      nav { display: none; }
+      .nav > .button { padding: 11px 14px; font-size: 12px; }
+      .hero { min-height: 570px; }
+      .hero-content { padding: 76px 0; }
+      .hero p { font-size: 16px; }
+      section { padding: 66px 0; }
+      .price-grid, .reviews-grid, .contact-grid { grid-template-columns: 1fr; }
+      .price-item { padding: 17px; }
+      .review { min-height: 190px; }
+      .contact-card { padding: 23px; }
+    }
+
+    .review-form-wrap { margin-top: 28px; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .review-form-wrap h3 { margin: 0 0 6px; font-size: 22px; }
+    .review-form-wrap > p { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+    .review-form { display: grid; gap: 14px; }
+    .review-form label { display: grid; gap: 7px; color: #ddd; font-size: 13px; font-weight: 700; }
+    .review-form input, .review-form textarea {
+      width: 100%; border: 1px solid rgba(255,255,255,.16); border-radius: 10px;
+      background: #101010; color: white; padding: 13px 14px; font: inherit; outline: none;
+    }
+    .review-form input:focus, .review-form textarea:focus { border-color: var(--gold); }
+    .review-form textarea { min-height: 100px; resize: vertical; }
+    .star-picker { display: flex; gap: 7px; }
+    .star-picker button {
+      border: 0; background: transparent; color: #777; cursor: pointer;
+      font-size: 32px; padding: 0 2px; line-height: 1;
+    }
+    .star-picker button.active { color: #f3bd45; }
+    .form-message { min-height: 22px; color: var(--gold-light); font-size: 13px; }
+    .new-reviews { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .new-review { padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: #141414; }
+    .new-review p { color: #ddd; margin: 10px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .new-review small { color: #999; }
+    @media (max-width: 760px) { .new-reviews { grid-template-columns: 1fr; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Troque o número do WhatsApp no link wa.me caso queira usar outro contato. -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Barber Teles 02 - início">
+        <span class="brand-mark">BT</span>
+        <span>BARBER TELES <small>02 • BARBEARIA</small></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="button button-gold" href="https://wa.me/5511967598450?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar horário ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Estilo • cuidado • atitude</div>
+          <h1>Seu estilo.<br><span>Seu melhor corte.</span></h1>
+          <p>Um espaço para renovar o visual e cuidar de você. Conheça nossos serviços e agende seu horário na Barber Teles 02.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="https://wa.me/5511967598450?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">☏ Falar no WhatsApp</a>
+            <a class="button button-outline" href="#servicos">Ver preços</a>
+          </div>
+          <div class="quick-info">
+            <div><strong>5,0 ★</strong><span>44 avaliações no Google</span></div>
+            <div><strong>São Bernardo</strong><span>Batistini • SP</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Nosso catálogo</div>
+          <h2>Serviços e preços</h2>
+          <p>Confira alguns dos serviços disponíveis. Os valores são “a partir de” e podem variar conforme avaliação e procedimento.</p>
+        </div>
+        <div class="price-grid">
+          <div class="price-item"><span>Bigode</span><strong>A partir de R$ 5,00</strong></div>
+          <div class="price-item"><span>Sobrancelha</span><strong>A partir de R$ 10,00</strong></div>
+          <div class="price-item"><span>Pezinho</span><strong>A partir de R$ 20,00</strong></div>
+          <div class="price-item"><span>Sobrancelha pigmentada</span><strong>A partir de R$ 20,00</strong></div>
+          <div class="price-item"><span>Corte raspado</span><strong>A partir de R$ 20,00</strong></div>
+          <div class="price-item"><span>Penteado</span><strong>A partir de R$ 20,00</strong></div>
+          <div class="price-item"><span>Alisante fio a fio</span><strong>A partir de R$ 25,00</strong></div>
+          <div class="price-item"><span>Barba</span><strong>A partir de R$ 35,00</strong></div>
+          <div class="price-item"><span>Barboterapia</span><strong>A partir de R$ 45,00</strong></div>
+          <div class="price-item"><span>Corte e cavanhague</span><strong>A partir de R$ 60,00</strong></div>
+          <div class="price-item"><span>Limpeza de pele</span><strong>A partir de R$ 60,00</strong></div>
+          <div class="price-item"><span>Botox</span><strong>A partir de R$ 60,00</strong></div>
+          <div class="price-item"><span>Corte e barba</span><strong>A partir de R$ 70,00</strong></div>
+          <div class="price-item"><span>Progressiva</span><strong>A partir de R$ 80,00</strong></div>
+          <div class="price-item"><span>Luzes</span><strong>A partir de R$ 80,00</strong></div>
+          <div class="price-item"><span>Corte, barba e pigmentação no cabelo</span><strong>A partir de R$ 80,00</strong></div>
+          <div class="price-item"><span>Corte + pigmentação equipe</span><strong>A partir de R$ 80,00</strong></div>
+          <div class="price-item"><span>Corte + limpeza de pele</span><strong>A partir de R$ 100,00</strong></div>
+          <div class="price-item"><span>Platinado</span><strong>A partir de R$ 150,00</strong></div>
+        </div>
+        <p class="note">* Preços transcritos das imagens enviadas. Confirme o valor atualizado diretamente com a barbearia antes de agendar.</p>
+      </div>
+    </section>
+
+    <section id="avaliacoes">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Quem conhece recomenda</div>
+          <h2>O que os clientes dizem</h2>
+          <p>Atendimento e qualidade reconhecidos pelos clientes.</p>
+        </div>
+        <div class="rating-line">
+          <span class="rating-number">5,0</span>
+          <div><div class="stars">★★★★★</div><small>Nota exibida no Google • 44 avaliações</small></div>
+        </div>
+        <div class="reviews-grid">
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <blockquote>“Recomendo muito essa Barbearia, com excelentes profissionais qualificados, com um ambiente maravilhoso pra vc se sentir a vontade...”</blockquote>
+            <strong>Júlio Tavares</strong><small>Avaliação no Google</small>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <blockquote>“Ambiente agradável, recepção muito boa, parabéns a todos.”</blockquote>
+            <strong>Lucas Lisboads</strong><small>Avaliação no Google</small>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <blockquote>“Ótimo atendimento e cortes excelentes.”</blockquote>
+            <strong>Luan Vitorino</strong><small>Avaliação no Google</small>
+          </article>
+        </div>
+
+        <div class="review-form-wrap">
+          <h3>Deixe sua avaliação</h3>
+          <p>Conte como foi sua experiência na Barber Teles 02.</p>
+          <form class="review-form" id="reviewForm">
+            <label>Seu nome
+              <input id="reviewName" name="name" maxlength="50" placeholder="Digite seu nome" required>
+            </label>
+            <label>Sua nota
+              <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Escolha de 1 a 5 estrelas">
+                <button type="button" data-rating="1" aria-label="1 estrela">★</button>
+                <button type="button" data-rating="2" aria-label="2 estrelas">★</button>
+                <button type="button" data-rating="3" aria-label="3 estrelas">★</button>
+                <button type="button" data-rating="4" aria-label="4 estrelas">★</button>
+                <button type="button" data-rating="5" aria-label="5 estrelas">★</button>
+              </div>
+            </label>
+            <label>Seu comentário
+              <textarea id="reviewComment" name="comment" maxlength="500" placeholder="Escreva sua avaliação..." required></textarea>
+            </label>
+            <button class="button button-gold" type="submit">Enviar avaliação</button>
+            <div class="form-message" id="reviewMessage" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        <div class="new-reviews" id="newReviews" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <h3>Visite a barbearia</h3>
+          <div class="contact-row"><span class="contact-icon">⌖</span><div><small>Endereço</small>Estr. Galvão Bueno, 5254 – Batistini,<br>São Bernardo do Campo – SP, 09842-080</div></div>
+          <div class="contact-row"><span class="contact-icon">☎</span><div><small>Telefone / WhatsApp</small>(11) 96759-8450</div></div>
+          <div class="contact-row"><span class="contact-icon">★</span><div><small>Avaliação</small>5,0 estrelas • 44 avaliações</div></div>
+          <a class="button button-outline" href="https://www.google.com/maps/search/?api=1&query=Estr.+Galv%C3%A3o+Bueno%2C+5254%2C+S%C3%A3o+Bernardo+do+Campo%2C+SP" target="_blank" rel="noopener">Ver localização no mapa ↗</a>
+        </div>
+        <div class="contact-cta">
+          <div class="eyebrow">É só chamar</div>
+          <h2>Pronto para renovar o visual?</h2>
+          <p>Entre em contato pelo WhatsApp para consultar horários, confirmar valores e marcar seu atendimento.</p>
+          <a class="button button-gold" href="https://wa.me/5511967598450?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Barber%20Teles%2002%20e%20gostaria%20de%20agendar." target="_blank" rel="noopener">Agendar pelo WhatsApp ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Barber Teles 02. Todos os direitos reservados.</div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/5511967598450?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Abrir conversa no WhatsApp">✆</a>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Avaliações ficam armazenadas neste navegador/dispositivo.
+    const reviewStorageKey = 'barberTeles02Reviews';
+    let selectedRating = 0;
+    const starButtons = [...document.querySelectorAll('#starPicker button')];
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewMessage = document.getElementById('reviewMessage');
+    const newReviews = document.getElementById('newReviews');
+
+    function chooseRating(value) {
+      selectedRating = value;
+      starButtons.forEach((button) => {
+        const active = Number(button.dataset.rating) <= value;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-checked', String(Number(button.dataset.rating) === value));
+      });
+    }
+
+    starButtons.forEach((button) => {
+      button.addEventListener('click', () => chooseRating(Number(button.dataset.rating)));
+    });
+
+    function getReviews() {
+      try { return JSON.parse(localStorage.getItem(reviewStorageKey) || '[]'); }
+      catch { return []; }
+    }
+
+    function renderReviews() {
+      newReviews.replaceChildren();
+      getReviews().slice().reverse().forEach((review) => {
+        const card = document.createElement('article');
+        card.className = 'new-review';
+        const stars = document.createElement('div');
+        stars.className = 'stars';
+        stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+        const name = document.createElement('strong');
+        name.textContent = review.name;
+        const comment = document.createElement('p');
+        comment.textContent = review.comment;
+        const date = document.createElement('small');
+        date.textContent = review.date;
+        card.append(stars, name, comment, date);
+        newReviews.append(card);
+      });
+    }
+
+    reviewForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('reviewName').value.trim();
+      const comment = document.getElementById('reviewComment').value.trim();
+
+      if (!name || !comment) {
+        reviewMessage.textContent = 'Preencha seu nome e comentário.';
+        return;
+      }
+      if (!selectedRating) {
+        reviewMessage.textContent = 'Escolha uma nota de 1 a 5 estrelas.';
+        return;
+      }
+
+      const reviews = getReviews();
+      reviews.push({
+        name,
+        comment,
+        rating: selectedRating,
+        date: new Date().toLocaleDateString('pt-BR')
+      });
+
+      try {
+        localStorage.setItem(reviewStorageKey, JSON.stringify(reviews));
+        reviewForm.reset();
+        chooseRating(0);
+        reviewMessage.textContent = 'Avaliação adicionada com sucesso neste dispositivo!';
+        renderReviews();
+      } catch {
+        reviewMessage.textContent = 'Não foi possível salvar. Verifique o espaço disponível no navegador.';
+      }
+    });
+
+    renderReviews();
+  </script>
+</body>
+</html>
