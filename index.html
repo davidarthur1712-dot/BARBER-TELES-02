@@ -153,9 +153,67 @@
     .new-review small { color: #999; }
     @media (max-width: 760px) { .new-reviews { grid-template-columns: 1fr; } }
 
+
+    /* Interações e animações */
+    .price-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .28s ease, border-color .28s ease, background .28s ease, box-shadow .28s ease;
+    }
+    .price-item::after {
+      content: "Agendar ↗";
+      position: absolute;
+      right: 18px;
+      bottom: 7px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .price-item:hover, .price-item:focus-visible {
+      transform: translateY(-5px) scale(1.012);
+      border-color: var(--gold);
+      background: #242018;
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+      outline: none;
+    }
+    .price-item:hover::after, .price-item:focus-visible::after {
+      opacity: 1; transform: translateY(0);
+    }
+    .price-item:active { transform: scale(.985); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .hero-content { animation: heroEnter .9s ease both; }
+    .brand-mark { transition: transform .3s ease, background .3s ease; }
+    .brand:hover .brand-mark { transform: rotate(-8deg) scale(1.08); background: rgba(214,173,98,.12); }
+    .button { transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+    .button:hover { box-shadow: 0 8px 22px rgba(214,173,98,.17); }
+    .whatsapp-float { animation: whatsappPulse 2.5s infinite; transition: transform .2s ease; }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .review { transition: transform .28s ease, border-color .28s ease; }
+    .review:hover { transform: translateY(-5px); border-color: rgba(214,173,98,.55); }
+    .star-picker button { transition: transform .18s ease, color .18s ease; }
+    .star-picker button:hover { transform: scale(1.2); }
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes whatsappPulse {
+      0%, 100% { box-shadow: 0 8px 28px rgba(0,0,0,.45), 0 0 0 0 rgba(32,198,107,.25); }
+      50% { box-shadow: 0 8px 28px rgba(0,0,0,.45), 0 0 0 12px rgba(32,198,107,0); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -195,7 +253,7 @@
       </div>
     </section>
 
-    <section class="services" id="servicos">
+    <section class="services reveal" id="servicos">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Nosso catálogo</div>
@@ -203,31 +261,31 @@
           <p>Confira alguns dos serviços disponíveis. Os valores são “a partir de” e podem variar conforme avaliação e procedimento.</p>
         </div>
         <div class="price-grid">
-          <div class="price-item"><span>Bigode</span><strong>A partir de R$ 5,00</strong></div>
-          <div class="price-item"><span>Sobrancelha</span><strong>A partir de R$ 10,00</strong></div>
-          <div class="price-item"><span>Pezinho</span><strong>A partir de R$ 20,00</strong></div>
-          <div class="price-item"><span>Sobrancelha pigmentada</span><strong>A partir de R$ 20,00</strong></div>
-          <div class="price-item"><span>Corte raspado</span><strong>A partir de R$ 20,00</strong></div>
-          <div class="price-item"><span>Penteado</span><strong>A partir de R$ 20,00</strong></div>
-          <div class="price-item"><span>Alisante fio a fio</span><strong>A partir de R$ 25,00</strong></div>
-          <div class="price-item"><span>Barba</span><strong>A partir de R$ 35,00</strong></div>
-          <div class="price-item"><span>Barboterapia</span><strong>A partir de R$ 45,00</strong></div>
-          <div class="price-item"><span>Corte e cavanhague</span><strong>A partir de R$ 60,00</strong></div>
-          <div class="price-item"><span>Limpeza de pele</span><strong>A partir de R$ 60,00</strong></div>
-          <div class="price-item"><span>Botox</span><strong>A partir de R$ 60,00</strong></div>
-          <div class="price-item"><span>Corte e barba</span><strong>A partir de R$ 70,00</strong></div>
-          <div class="price-item"><span>Progressiva</span><strong>A partir de R$ 80,00</strong></div>
-          <div class="price-item"><span>Luzes</span><strong>A partir de R$ 80,00</strong></div>
-          <div class="price-item"><span>Corte, barba e pigmentação no cabelo</span><strong>A partir de R$ 80,00</strong></div>
-          <div class="price-item"><span>Corte + pigmentação equipe</span><strong>A partir de R$ 80,00</strong></div>
-          <div class="price-item"><span>Corte + limpeza de pele</span><strong>A partir de R$ 100,00</strong></div>
-          <div class="price-item"><span>Platinado</span><strong>A partir de R$ 150,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Bigode" data-price="A partir de R$ 5,00" aria-label="Agendar Bigode por A partir de R$ 5,00"><span>Bigode</span><strong>A partir de R$ 5,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Sobrancelha" data-price="A partir de R$ 10,00" aria-label="Agendar Sobrancelha por A partir de R$ 10,00"><span>Sobrancelha</span><strong>A partir de R$ 10,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Pezinho" data-price="A partir de R$ 20,00" aria-label="Agendar Pezinho por A partir de R$ 20,00"><span>Pezinho</span><strong>A partir de R$ 20,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Sobrancelha pigmentada" data-price="A partir de R$ 20,00" aria-label="Agendar Sobrancelha pigmentada por A partir de R$ 20,00"><span>Sobrancelha pigmentada</span><strong>A partir de R$ 20,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Corte raspado" data-price="A partir de R$ 20,00" aria-label="Agendar Corte raspado por A partir de R$ 20,00"><span>Corte raspado</span><strong>A partir de R$ 20,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Penteado" data-price="A partir de R$ 20,00" aria-label="Agendar Penteado por A partir de R$ 20,00"><span>Penteado</span><strong>A partir de R$ 20,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Alisante fio a fio" data-price="A partir de R$ 25,00" aria-label="Agendar Alisante fio a fio por A partir de R$ 25,00"><span>Alisante fio a fio</span><strong>A partir de R$ 25,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Barba" data-price="A partir de R$ 35,00" aria-label="Agendar Barba por A partir de R$ 35,00"><span>Barba</span><strong>A partir de R$ 35,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Barboterapia" data-price="A partir de R$ 45,00" aria-label="Agendar Barboterapia por A partir de R$ 45,00"><span>Barboterapia</span><strong>A partir de R$ 45,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Corte e cavanhague" data-price="A partir de R$ 60,00" aria-label="Agendar Corte e cavanhague por A partir de R$ 60,00"><span>Corte e cavanhague</span><strong>A partir de R$ 60,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Limpeza de pele" data-price="A partir de R$ 60,00" aria-label="Agendar Limpeza de pele por A partir de R$ 60,00"><span>Limpeza de pele</span><strong>A partir de R$ 60,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Botox" data-price="A partir de R$ 60,00" aria-label="Agendar Botox por A partir de R$ 60,00"><span>Botox</span><strong>A partir de R$ 60,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Corte e barba" data-price="A partir de R$ 70,00" aria-label="Agendar Corte e barba por A partir de R$ 70,00"><span>Corte e barba</span><strong>A partir de R$ 70,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Progressiva" data-price="A partir de R$ 80,00" aria-label="Agendar Progressiva por A partir de R$ 80,00"><span>Progressiva</span><strong>A partir de R$ 80,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Luzes" data-price="A partir de R$ 80,00" aria-label="Agendar Luzes por A partir de R$ 80,00"><span>Luzes</span><strong>A partir de R$ 80,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Corte, barba e pigmentação no cabelo" data-price="A partir de R$ 80,00" aria-label="Agendar Corte, barba e pigmentação no cabelo por A partir de R$ 80,00"><span>Corte, barba e pigmentação no cabelo</span><strong>A partir de R$ 80,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Corte + pigmentação equipe" data-price="A partir de R$ 80,00" aria-label="Agendar Corte + pigmentação equipe por A partir de R$ 80,00"><span>Corte + pigmentação equipe</span><strong>A partir de R$ 80,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Corte + limpeza de pele" data-price="A partir de R$ 100,00" aria-label="Agendar Corte + limpeza de pele por A partir de R$ 100,00"><span>Corte + limpeza de pele</span><strong>A partir de R$ 100,00</strong></div>
+          <div class="price-item" role="button" tabindex="0" data-service="Platinado" data-price="A partir de R$ 150,00" aria-label="Agendar Platinado por A partir de R$ 150,00"><span>Platinado</span><strong>A partir de R$ 150,00</strong></div>
         </div>
         <p class="note">* Preços transcritos das imagens enviadas. Confirme o valor atualizado diretamente com a barbearia antes de agendar.</p>
       </div>
     </section>
 
-    <section id="avaliacoes">
+    <section class="reveal" id="avaliacoes">
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Quem conhece recomenda</div>
@@ -239,17 +297,17 @@
           <div><div class="stars">★★★★★</div><small>Nota exibida no Google • 44 avaliações</small></div>
         </div>
         <div class="reviews-grid">
-          <article class="review">
+          <article class="review reveal">
             <div class="stars">★★★★★</div>
             <blockquote>“Recomendo muito essa Barbearia, com excelentes profissionais qualificados, com um ambiente maravilhoso pra vc se sentir a vontade...”</blockquote>
             <strong>Júlio Tavares</strong><small>Avaliação no Google</small>
           </article>
-          <article class="review">
+          <article class="review reveal">
             <div class="stars">★★★★★</div>
             <blockquote>“Ambiente agradável, recepção muito boa, parabéns a todos.”</blockquote>
             <strong>Lucas Lisboads</strong><small>Avaliação no Google</small>
           </article>
-          <article class="review">
+          <article class="review reveal">
             <div class="stars">★★★★★</div>
             <blockquote>“Ótimo atendimento e cortes excelentes.”</blockquote>
             <strong>Luan Vitorino</strong><small>Avaliação no Google</small>
@@ -283,7 +341,7 @@
       </div>
     </section>
 
-    <section class="contact" id="contato">
+    <section class="contact reveal" id="contato">
       <div class="container contact-grid">
         <div class="contact-card">
           <h3>Visite a barbearia</h3>
@@ -308,6 +366,41 @@
 
   <a class="whatsapp-float" href="https://wa.me/5511967598450?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Abrir conversa no WhatsApp">✆</a>
   <script>
+
+    // Cada serviço da tabela abre o WhatsApp com a opção escolhida.
+    const whatsappNumber = '5511967598450';
+    function bookService(item) {
+      const service = item.dataset.service;
+      const price = item.dataset.price;
+      const message = `Olá! Gostaria de agendar: ${service} (${price}). Quais horários estão disponíveis?`;
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    }
+    document.querySelectorAll('.price-item').forEach((item) => {
+      item.addEventListener('click', () => bookService(item));
+      item.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          bookService(item);
+        }
+      });
+    });
+
+    // Elementos entram suavemente na tela conforme a rolagem.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Avaliações ficam armazenadas neste navegador/dispositivo.
